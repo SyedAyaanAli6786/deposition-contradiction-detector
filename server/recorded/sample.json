@@ -1,0 +1,205 @@
+{
+  "model": "claude-opus-5-5",
+  "candidates": [
+    {
+      "topic": "Whether he left home that evening",
+      "earlier": {
+        "turn_id": "A1",
+        "quote": "I was at home all evening."
+      },
+      "later": {
+        "turn_id": "B1",
+        "quote": "I think I went out briefly to get some groceries, maybe around 7:30, but came right back."
+      },
+      "same_subject": true,
+      "relation": "explicit_denial",
+      "both_can_be_true": "no",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "He was summarizing an evening spent essentially at home, and a short errand he only tentatively recalls did not seem worth mentioning.",
+      "explanation": "In the earlier deposition he said he was home all evening. In the later one he says he thinks he went out for groceries around 7:30, though he hedges the memory.",
+      "follow_up": "In March you testified you were home all evening and did not mention any trip out, correct?"
+    },
+    {
+      "topic": "Parking lot encounter versus home all evening",
+      "earlier": {
+        "turn_id": "A1",
+        "quote": "I was at home all evening."
+      },
+      "later": {
+        "turn_id": "B3",
+        "quote": "We waved or something in the parking lot."
+      },
+      "same_subject": true,
+      "relation": "needs_inference",
+      "both_can_be_true": "only_if_strained",
+      "premise": "needs_outside_fact",
+      "difference_is_only_time": false,
+      "bridge": "The parking lot is not part of what he meant by being at home, so being there means he had left home.",
+      "innocent_reading": "The lot may belong to his own building, and stepping into it is still being at home in everyday speech.",
+      "explanation": "The later account places him in a parking lot that evening, while the earlier one has him at home throughout. The transcripts do not say which parking lot it was, so establish that first.",
+      "follow_up": "You were outside your home, in a parking lot, at some point that evening, correct?"
+    },
+    {
+      "topic": "Pizza order versus grocery trip",
+      "earlier": {
+        "turn_id": "A1",
+        "quote": "I ordered pizza around 7pm and watched TV."
+      },
+      "later": {
+        "turn_id": "B2",
+        "quote": "I might have done both."
+      },
+      "same_subject": true,
+      "relation": "no_conflict",
+      "both_can_be_true": "yes",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "A person can order pizza and also buy groceries on the same evening, and he never withdrew the pizza account.",
+      "explanation": "The two activities are compatible, although he is less certain in the later deposition. The useful point is that he left home, not what he ate.",
+      "follow_up": ""
+    },
+    {
+      "topic": "Being alone versus neighbor seeing him",
+      "earlier": {
+        "turn_id": "A2",
+        "quote": "No, I was alone."
+      },
+      "later": {
+        "turn_id": "B3",
+        "quote": "My neighbor, Tom, might have seen me."
+      },
+      "same_subject": false,
+      "relation": "no_conflict",
+      "both_can_be_true": "yes",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "He was asked earlier whether he spoke to anyone, and being seen by or waving to a neighbor is neither speaking nor having company.",
+      "explanation": "The earlier question was about speaking to someone, and the later one was about being seen. The neighbor is a new detail, but it does not contradict the claim that he was alone and spoke to no one.",
+      "follow_up": ""
+    },
+    {
+      "topic": "Time he went to sleep",
+      "earlier": {
+        "turn_id": "A3",
+        "quote": "Around 10, maybe 10:30."
+      },
+      "later": {
+        "turn_id": "B4",
+        "quote": "Midnight maybe."
+      },
+      "same_subject": true,
+      "relation": "needs_inference",
+      "both_can_be_true": "no",
+      "premise": "common_sense",
+      "difference_is_only_time": true,
+      "bridge": "A person who fell asleep by about 10:30 did not go to sleep for the night at about midnight.",
+      "innocent_reading": "Both times are estimates, and he may have gone to bed around 10:30 but not fallen asleep until about midnight because he had trouble sleeping.",
+      "explanation": "His bedtime moved from about 10 or 10:30 in the earlier deposition to about midnight in the later one. He also calls it late and adds that he had trouble sleeping, which he did not mention before.",
+      "follow_up": "In March you told us you went to sleep around 10 or 10:30, not midnight, correct?"
+    },
+    {
+      "topic": "Visiting warehouse versus driving through area",
+      "earlier": {
+        "turn_id": "A4",
+        "quote": "No, never."
+      },
+      "later": {
+        "turn_id": "B5",
+        "quote": "I've driven through that part of town."
+      },
+      "same_subject": false,
+      "relation": "no_conflict",
+      "both_can_be_true": "yes",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "He denied visiting a specific warehouse, and driving through the surrounding area is not visiting it.",
+      "explanation": "The earlier question was about the warehouse and the later one was about the wider area. He is right that his earlier answer did not address the general area.",
+      "follow_up": ""
+    },
+    {
+      "topic": "Knowledge of the Hargrove Street location",
+      "earlier": {
+        "turn_id": "A4",
+        "quote": "I don't even know where that is."
+      },
+      "later": {
+        "turn_id": "B5",
+        "quote": "I've driven through that part of town."
+      },
+      "same_subject": true,
+      "relation": "needs_inference",
+      "both_can_be_true": "only_if_strained",
+      "premise": "common_sense",
+      "difference_is_only_time": false,
+      "bridge": "Someone who can say he has driven through the part of town where a place is located has at least a general idea of where it is.",
+      "innocent_reading": "He meant he did not know the warehouse's exact location, or he learned where Hargrove Street was only after the earlier deposition.",
+      "explanation": "In the earlier deposition he said he did not know where the warehouse was. In the later one he recognizes the Hargrove Street area and says he has driven through it.",
+      "follow_up": "You knew what part of town Hargrove Street was in when you testified in March, correct?"
+    },
+    {
+      "topic": "Whether he had heard of Cho",
+      "earlier": {
+        "turn_id": "A6",
+        "quote": "I'd never heard of him before this whole thing started."
+      },
+      "later": {
+        "turn_id": "B6",
+        "quote": "I knew of him."
+      },
+      "same_subject": true,
+      "relation": "explicit_denial",
+      "both_can_be_true": "no",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "The later question gave no date, so he may have meant that he came to know of Cho only after the matter began.",
+      "explanation": "In the earlier deposition he said he had never heard of Cho before this matter started. In the later one he says he knew of him, so pin down when that knowledge began.",
+      "follow_up": "You knew of Daniel Cho before November 3rd, correct?"
+    },
+    {
+      "topic": "Mutual friends with Daniel Cho",
+      "earlier": {
+        "turn_id": "A6",
+        "quote": "I'd never heard of him before this whole thing started."
+      },
+      "later": {
+        "turn_id": "B6",
+        "quote": "We had mutual friends."
+      },
+      "same_subject": false,
+      "relation": "no_conflict",
+      "both_can_be_true": "yes",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "People often share friends with someone they have never heard of, and he may have learned of the connection afterward.",
+      "explanation": "Having mutual friends does not by itself mean he had heard of Cho. It is a new detail that gives context to his separate later statement that he knew of him.",
+      "follow_up": ""
+    },
+    {
+      "topic": "Whether he had met Cho",
+      "earlier": {
+        "turn_id": "A6",
+        "quote": "No."
+      },
+      "later": {
+        "turn_id": "B6",
+        "quote": "I don't think I'd met him face to face."
+      },
+      "same_subject": true,
+      "relation": "no_conflict",
+      "both_can_be_true": "yes",
+      "premise": "none",
+      "difference_is_only_time": false,
+      "bridge": "",
+      "innocent_reading": "He denied meeting Cho both times, and the later wording is simply more cautious.",
+      "explanation": "The earlier flat denial became a hedged one limited to meeting face to face, but the substance is the same. The change that matters is whether he had heard of Cho.",
+      "follow_up": ""
+    }
+  ]
+}
