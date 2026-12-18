@@ -10,7 +10,7 @@ npm start
 
 Then open http://localhost:3000. Needs Node 20.19+. The command installs, builds and starts the app.
 
-**No API key is needed to see it work**: click *Open the sample case*. It replays a saved Claude response through the real verification, classification and scoring code. To analyse your own transcripts, paste a key into the app or put `ANTHROPIC_API_KEY` in `.env`.
+**No API key is needed to see it work**: click *Open the sample case*. It replays a saved Claude response through the real verification, classification and scoring code. To analyse your own transcripts, paste an Anthropic API key into the box in the app. The key is sent with each request and the server never stores it.
 
 ## Where things are
 

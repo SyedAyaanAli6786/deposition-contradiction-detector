@@ -43,7 +43,8 @@ async function analyze(req: IncomingMessage, res: ServerResponse) {
       throw new UserError("Both transcripts are required.");
     const earlier = parseTranscript(body.earlier, "A");
     const later = parseTranscript(body.later, "B");
-    const key = (typeof body.apiKey === "string" && body.apiKey.trim()) || process.env.ANTHROPIC_API_KEY;
+    // The key only ever comes from the dashboard, per request. The server stores none.
+    const key = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
 
     // The sample case never calls the API, so it works with no key, a bad key, or no credit.
     if (body.earlier.trim() === SAMPLE_1 && body.later.trim() === SAMPLE_2) {
@@ -70,7 +71,7 @@ const server = createServer((req, res) => {
   const path = new URL(req.url ?? "/", "http://localhost").pathname;
   if (req.method === "POST" && path === "/api/analyze") return void analyze(req, res);
   if (req.method === "GET" && path === "/api/status")
-    return json(res, 200, { hasKey: Boolean(process.env.ANTHROPIC_API_KEY), claudeCode: useClaudeCode(), model: MODEL });
+    return json(res, 200, { claudeCode: useClaudeCode(), model: MODEL });
   if (req.method !== "GET") return json(res, 405, { error: "Method not allowed." });
 
   let file = normalize(join(dist, path));
