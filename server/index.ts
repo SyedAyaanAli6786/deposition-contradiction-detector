@@ -45,6 +45,11 @@ async function analyze(req: IncomingMessage, res: ServerResponse) {
     const later = parseTranscript(body.later, "B");
     const key = (typeof body.apiKey === "string" && body.apiKey.trim()) || process.env.ANTHROPIC_API_KEY;
 
+    // The sample case never calls the API, so it works with no key, a bad key, or no credit.
+    if (body.earlier.trim() === SAMPLE_1 && body.later.trim() === SAMPLE_2) {
+      const saved = JSON.parse(readFileSync(join(root, "server/recorded/sample.json"), "utf8"));
+      return json(res, 200, buildAnalysis(earlier, later, Output.parse(saved).candidates, { kind: "recorded", model: saved.model }));
+    }
     if (useClaudeCode()) {
       const { candidates, model } = await findCandidatesViaClaudeCode(earlier, later);
       return json(res, 200, buildAnalysis(earlier, later, candidates, { kind: "live", model }));
@@ -52,10 +57,6 @@ async function analyze(req: IncomingMessage, res: ServerResponse) {
     if (key) {
       const { candidates, model } = await findCandidates(earlier, later, key);
       return json(res, 200, buildAnalysis(earlier, later, candidates, { kind: "live", model }));
-    }
-    if (body.earlier.trim() === SAMPLE_1 && body.later.trim() === SAMPLE_2) {
-      const saved = JSON.parse(readFileSync(join(root, "server/recorded/sample.json"), "utf8"));
-      return json(res, 200, buildAnalysis(earlier, later, Output.parse(saved).candidates, { kind: "recorded", model: saved.model }));
     }
     throw new UserError("Analysing your own transcripts needs an Anthropic API key. Add one above, or run the sample case.");
   } catch (e) {
