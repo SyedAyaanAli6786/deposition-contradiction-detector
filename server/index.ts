@@ -70,7 +70,7 @@ const server = createServer((req, res) => {
   const path = new URL(req.url ?? "/", "http://localhost").pathname;
   if (req.method === "POST" && path === "/api/analyze") return void analyze(req, res);
   if (req.method === "GET" && path === "/api/status")
-    return json(res, 200, { hasKey: Boolean(process.env.ANTHROPIC_API_KEY) || useClaudeCode(), model: MODEL });
+    return json(res, 200, { hasKey: Boolean(process.env.ANTHROPIC_API_KEY), claudeCode: useClaudeCode(), model: MODEL });
   if (req.method !== "GET") return json(res, 405, { error: "Method not allowed." });
 
   let file = normalize(join(dist, path));

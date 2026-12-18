@@ -3,7 +3,7 @@ import type { Analysis } from "../shared/types";
 import { SAMPLE_1, SAMPLE_2 } from "../shared/sample";
 import { Results } from "./Results";
 
-type Status = { hasKey: boolean; model: string };
+type Status = { hasKey: boolean; claudeCode: boolean; model: string };
 
 export function App() {
   const [status, setStatus] = useState<Status | null>(null);
@@ -48,7 +48,7 @@ export function App() {
     setLoading(false);
   }
 
-  const canLive = status?.hasKey || apiKey.trim().length > 0;
+  const canLive = status?.hasKey || status?.claudeCode || apiKey.trim().length > 0;
 
   return (
     <div className="app">
@@ -81,9 +81,9 @@ export function App() {
             <TranscriptInput label="Later deposition" value={later} onChange={setLater} />
           </div>
 
-          {status && !status.hasKey && (
+          {status && !status.claudeCode && (
             <label className="key">
-              <span>Anthropic API key <em>(needed for your own transcripts, not for the sample)</em></span>
+              <span>Anthropic API key <em>({status.hasKey ? "the server already has one; paste a different key here to use that instead" : "needed for your own transcripts, not for the sample"})</em></span>
               <input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="sk-ant-…" autoComplete="off" />
               <small>Sent only to Anthropic, through the server on your machine. Not saved.</small>
             </label>
